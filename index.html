@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hash vs HMAC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500..800&family=DM+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">CSCI361 · Project 2 · Live demo</p>
+      <h1>Anyone can make a hash.<br><span>Only the key holder can make the tag.</span></h1>
+      <p class="lead">Alice sends a message to Bob. An attacker changes it on the way. Does Bob notice?</p>
+    </header>
+
+    <main>
+      <section class="inputs">
+        <div class="card">
+          <h2>1. Alice</h2>
+          <label for="sent">Alice sends</label>
+          <input id="sent" value="Pay Bob 100 USD" autocomplete="off">
+          <label for="secret">Secret key (Alice and Bob only)</label>
+          <input id="secret" value="demo-key-known-only-to-alice-and-bob" autocomplete="off">
+        </div>
+        <div class="card attacker">
+          <h2>2. Attacker</h2>
+          <label for="attacked">Bob receives this message</label>
+          <input id="attacked" value="Pay Eve 900 USD" autocomplete="off">
+          <fieldset>
+            <legend>What the attacker does with the hash or tag</legend>
+            <label><input type="radio" name="attack" value="keep" checked> Keeps the old one</label>
+            <label><input type="radio" name="attack" value="forge"> Makes a new one</label>
+          </fieldset>
+          <label for="guessed">Attacker's guessed key (used for a new HMAC tag)</label>
+          <input id="guessed" value="attacker-guess" autocomplete="off">
+        </div>
+      </section>
+
+      <section class="results" aria-live="polite">
+        <article class="card" id="hash">
+          <h2>Plain hash</h2>
+          <p class="formula">h = SHA-256(m)</p>
+          <p class="name">Bob receives the hash</p>
+          <p class="value received"></p>
+          <p class="name">Bob computes</p>
+          <p class="value computed"></p>
+          <p class="verdict"></p>
+          <p class="reason"></p>
+        </article>
+        <article class="card" id="hmac">
+          <h2>HMAC</h2>
+          <p class="formula">tag = HMAC-SHA-256(k, m)</p>
+          <p class="name">Bob receives the tag</p>
+          <p class="value received"></p>
+          <p class="name">Bob computes</p>
+          <p class="value computed"></p>
+          <p class="verdict"></p>
+          <p class="reason"></p>
+        </article>
+      </section>
+
+      <section class="card limits">
+        <h2>What HMAC gives</h2>
+        <p><b>Yes:</b> integrity and authentication.</p>
+        <p><b>No:</b> it does not hide the message, it does not stop a replay, and it does not prove the sender to a third person.</p>
+      </section>
+
+      <section class="card">
+        <h2>Check against official values</h2>
+        <ul id="vectors"></ul>
+      </section>
+    </main>
+  </body>
+</html>
